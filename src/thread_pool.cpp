@@ -15,12 +15,9 @@ ThreadRunner::ThreadRunner(std::size_t num_threads)
             while (!canceled_) {
                 ZoneScopedN("Thread loop iteration");
                 std::unique_lock lock {mutex_};
-                std::cout << "Waiting... \n";
 
                 cv.wait(lock);
-                // ZoneScopedN("Processing task");
                 if (canceled_) {
-                    std::cout << "Canceling... \n";
                     return;
                 }
                 while (!tasks_.empty()) {
@@ -39,7 +36,6 @@ ThreadRunner::ThreadRunner(std::size_t num_threads)
 
 ThreadRunner::~ThreadRunner() {
     canceled_ = true;
-    std::cout << "notify_all... \n";
     cv.notify_all();
     for (auto& thread : threads_) {
         thread.join();
@@ -49,7 +45,6 @@ ThreadRunner::~ThreadRunner() {
 void ThreadRunner::run(std::shared_ptr<TaskInterface> task) {
     std::unique_lock lock {mutex_};
     tasks_.emplace(std::move(task));
-    std::cout << "notify_one... \n";
     cv.notify_one();
 }
 
