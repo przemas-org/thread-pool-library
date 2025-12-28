@@ -42,6 +42,9 @@ class ThreadLibRecipe(ConanFile):
                     "with_tracy=True ignored: tracy is only supported on x86_64"
                 )
 
+    def layout(self):
+        cmake_layout(self)
+
     def config_options(self):
         if self.settings.os == "Windows":
             self.options.rm_safe("fPIC")
