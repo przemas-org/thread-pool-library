@@ -16,11 +16,31 @@ class ThreadLibRecipe(ConanFile):
 
     # Binary configuration
     settings = "os", "compiler", "build_type", "arch"
-    options = {"shared": [True, False], "fPIC": [True, False]}
-    default_options = {"shared": False, "fPIC": True}
+
+    options = {
+        "shared": [True, False],
+        "fPIC": [True, False],
+        "with_tracy": [True, False],
+    }
+
+    default_options = {
+        "shared": False,
+        "fPIC": True,
+        "with_tracy": False,
+    }
 
     # Sources are located in the same place as this recipe, copy them to the recipe
     exports_sources = "CMakeLists.txt", "src/*", "include/*"
+
+    def requirements(self):
+        # Tracy is optional AND only supported on x86_64
+        if self.options.with_tracy:
+            if self.settings.arch == "x86_64":
+                self.requires("tracy/0.12.2")
+            else:
+                self.output.warning(
+                    "with_tracy=True ignored: tracy is only supported on x86_64"
+                )
 
     def config_options(self):
         if self.settings.os == "Windows":
@@ -34,6 +54,7 @@ class ThreadLibRecipe(ConanFile):
         deps = CMakeDeps(self)
         deps.generate()
         tc = CMakeToolchain(self)
+        tc.variables["WITH_TRACY"] = bool(self.options.with_tracy and self.settings.arch == "x86_64")
         tc.generate()
 
     def build(self):
