@@ -2,8 +2,8 @@ from conan import ConanFile
 from conan.tools.cmake import CMakeToolchain, CMake, cmake_layout, CMakeDeps
 
 
-class mylibRecipe(ConanFile):
-    name = "mylib"
+class ThreadLibRecipe(ConanFile):
+    name = "thread_lib"
     version = "1.0"
     package_type = "library"
 
@@ -11,7 +11,7 @@ class mylibRecipe(ConanFile):
     license = "<Put the package license here>"
     author = "<Put your name here> <And your email here>"
     url = "<Package recipe repository url here, for issues about the package>"
-    description = "<Description of mylib package here>"
+    description = "<Description of thread_lib package here>"
     topics = ("<Put some tag here>", "<here>", "<and here>")
 
     # Binary configuration
@@ -30,9 +30,6 @@ class mylibRecipe(ConanFile):
         if self.options.shared:
             self.options.rm_safe("fPIC")
 
-    def layout(self):
-        cmake_layout(self)
-    
     def generate(self):
         deps = CMakeDeps(self)
         deps.generate()
@@ -49,5 +46,5 @@ class mylibRecipe(ConanFile):
         cmake.install()
 
     def package_info(self):
-        self.cpp_info.libs = ["mylib"]
+        self.cpp_info.libs = ["thread_lib"]
 

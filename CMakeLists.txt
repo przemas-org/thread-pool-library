@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.15)
-project(mylib CXX)
+project(thread_lib CXX)
 
-add_library(mylib src/mylib.cpp)
-target_include_directories(mylib PUBLIC include)
+add_library(${PROJECT_NAME} src/mylib.cpp)
+target_include_directories(${PROJECT_NAME} PUBLIC include)
 
-set_target_properties(mylib PROPERTIES PUBLIC_HEADER "include/mylib.h")
-install(TARGETS mylib)
+set_target_properties(${PROJECT_NAME} PROPERTIES PUBLIC_HEADER "include/mylib.h")
+install(TARGETS ${PROJECT_NAME})
