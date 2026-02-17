@@ -53,10 +53,10 @@ namespace multithreading {
         return std::make_shared<Task<Args...>>(callback, std::move(args)...);
     }
 
-    class ThreadRunner {
+    class ThreadPool {
     public:
-        explicit ThreadRunner(std::size_t num_threads);
-        ~ThreadRunner();
+        explicit ThreadPool(std::size_t num_threads);
+        ~ThreadPool();
         void run(std::shared_ptr<TaskInterface> task);
         void run(std::vector<std::shared_ptr<TaskInterface>> tasks);
 

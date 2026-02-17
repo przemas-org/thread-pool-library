@@ -10,7 +10,7 @@
 
 namespace multithreading {
 
-    ThreadRunner::ThreadRunner(std::size_t num_threads)
+    ThreadPool::ThreadPool(std::size_t num_threads)
         : threads_(num_threads) {
         for (auto& thread : threads_) {
             thread = std::thread([this]() {
@@ -36,7 +36,7 @@ namespace multithreading {
         std::this_thread::sleep_for(std::chrono::milliseconds(5));
     }
 
-    ThreadRunner::~ThreadRunner() {
+    ThreadPool::~ThreadPool() {
         canceled_ = true;
         cv.notify_all();
         for (auto& thread : threads_) {
@@ -44,13 +44,13 @@ namespace multithreading {
         }
     }
 
-    void ThreadRunner::run(std::shared_ptr<TaskInterface> task) {
+    void ThreadPool::run(std::shared_ptr<TaskInterface> task) {
         std::unique_lock lock {mutex_};
         tasks_.emplace(std::move(task));
         cv.notify_one();
     }
 
-    void ThreadRunner::run(std::vector<std::shared_ptr<TaskInterface>> tasks) {
+    void ThreadPool::run(std::vector<std::shared_ptr<TaskInterface>> tasks) {
         std::lock_guard lock {mutex_};
         for (auto& task : tasks) {
             tasks_.emplace(std::move(task));
